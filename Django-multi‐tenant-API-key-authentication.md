@@ -1,8 +1,8 @@
 # Django multi-tenant API key authentication
 
 If you're building a Django API that multiple customers or partners call
-programmatically — not end users logging in through a browser, but other
-systems authenticating with a token — you eventually hit a gap: Django and
+programmatically  not end users logging in through a browser, but other
+systems authenticating with a token  you eventually hit a gap: Django and
 Django REST Framework give you `TokenAuthentication` and session auth, both
 built around a single `User`. Neither one has an opinion about a *tenant*
 owning the key, and neither one gives you per-key scopes, expiration, or
