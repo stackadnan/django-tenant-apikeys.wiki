@@ -2,7 +2,7 @@
 
 If you're building a Django API that multiple customers or partners call
 programmatically  not end users logging in through a browser, but other
-systems authenticating with a token  you eventually hit a gap: Django and
+systems authenticating with a token — you eventually hit a gap: Django and
 Django REST Framework give you `TokenAuthentication` and session auth, both
 built around a single `User`. Neither one has an opinion about a *tenant*
 owning the key, and neither one gives you per-key scopes, expiration, or
@@ -18,9 +18,9 @@ In a single-tenant setup, one API key usually just stands in for "this is a
 valid caller." In a multi-tenant SaaS, a key has to answer three questions
 at once:
 
-1. **Which tenant does this request belong to?** — every query after
+1. **Which tenant does this request belong to?**  every query after
    authentication needs to be scoped to that tenant, not the whole table.
-2. **What is this specific key allowed to do?** — a partner's read-only
+2. **What is this specific key allowed to do?**  a partner's read-only
    integration key and your own internal automation key shouldn't have the
    same access, even if they belong to the same tenant.
 3. **Can this key be revoked or rotated without affecting the tenant's other
@@ -122,7 +122,7 @@ authenticated key is allowed through.
 The model, key generation, and hashing live in `django_tenant_apikeys.models`
 with no DRF import at all — `TENANT_API_KEY_MODEL` and `get_api_key_model()`
 work from a plain view or a
-[Django Ninja](https://github.com/stackadnan/django-tenant-apikeys#django-ninja)
+[Django Ninja](https://github.com/stackadnan/django-tenant-apikeys#django-ninja-integration)
 auth callable just as well.
 
 ## Try it
